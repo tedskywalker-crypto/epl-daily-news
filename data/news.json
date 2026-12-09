@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "2026-12-09-welcome-epl-autopilot",
+    "title_zh": "【系統範例】每日英超重點新聞自動化架構已就緒",
+    "category": "焦點評論",
+    "team_tag": "英超綜合",
+    "key_points": [
+      "每日台灣時間 07:30 自動抓取 BBC Sport 與 Sky Sports 英超 RSS",
+      "透過 Gemini API 進行台灣繁體中文編譯與戰術重點整理",
+      "自動生成靜態網頁與 Sitemap，支援零元託管與 AdSense 廣告插槽"
+    ],
+    "body_paragraphs": [
+      "這是一篇系統初始化範例文章。當您將本專案上傳至 GitHub 並設定好 GEMINI_API_KEY 後，GitHub Actions 每天早上會自動執行抓取與編譯腳本，並將最新英超新聞發布到本網站。",
+      "為了符合 Google AdSense 政策並提升搜尋引擎排名，本系統採用「重點編譯與觀點整理」的 Prompt 設計，而非單純逐字機翻，並保留原始媒體出處連結。"
+    ],
+    "source_name": "BBC Sport",
+    "source_url": "https://www.bbc.com/sport/football/premier-league",
+    "published_at": "2026-12-09T07:30:00+08:00",
+    "date_display": "2026-12-09"
+  }
+]

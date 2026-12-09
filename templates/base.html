@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}每日英超重點新聞 | EPL Daily Digest{% endblock %}</title>
+  <meta name="description" content="{% block description %}每日自動匯整 BBC Sport 與 Sky Sports 英超焦點戰報、轉會傳聞與傷停動態，為台灣球迷提供快速好讀的繁體中文英超日報。{% endblock %}" />
+  {% if adsense_id %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_id }}" crossorigin="anonymous"></script>
+  {% endif %}
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #37003c;
+      --accent: #00ff87;
+      --accent-dark: #00b862;
+      --text: #181a1f;
+      --muted: #5e6470;
+      --border: #e3e6ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent); }
+    .nav-links a { color: #e9dff0; margin-left: 18px; font-size: 0.95rem; font-weight: 500; }
+    .ad-slot {
+      background: #eef1f5;
+      border: 1px dashed #c4cbd6;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 22px 0;
+    }
+    main { padding: 24px 0 48px; }
+    footer {
+      background: #1b1d22;
+      color: #b4bac4;
+      padding: 28px 16px;
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+    footer a { color: #d6dbe3; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #efe6f2;
+      color: var(--primary);
+    }
+    .badge-team { background: #e2f9ee; color: #056b3b; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="{% block home_href %}index.html{% endblock %}" class="brand">EPL <span>每日英超速報</span></a>
+      <nav class="nav-links">
+        <a href="{% block nav_home %}index.html{% endblock %}">最新新聞</a>
+        <a href="{% block nav_privacy %}privacy.html{% endblock %}">隱私權政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 頁首橫幅廣告版位 (通過 AdSense 審核後可替換為 <ins class="adsbygoogle"> 代碼) -->
+    <div class="ad-slot">
+      {% if adsense_id %}
+      <ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_id }}" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      {% else %}
+      廣告版位預留區（728×90 頁首橫幅 / Google AdSense 自動廣告）
+      {% endif %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>每日英超速報</strong> — 每日匯整英國主流體育媒體公開 RSS 資訊並以繁體中文編譯整理，所有原始報導版權歸原媒體所有。</p>
+      <p>
+        <a href="{% block foot_home %}index.html{% endblock %}">首頁</a> ·
+        <a href="{% block foot_privacy %}privacy.html{% endblock %}">隱私權政策與免責聲明</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

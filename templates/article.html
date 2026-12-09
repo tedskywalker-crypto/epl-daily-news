@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title_zh }} | 每日英超速報{% endblock %}
+{% block description %}{{ article.key_points[0] if article.key_points else article.title_zh }}{% endblock %}
+{% block home_href %}../index.html{% endblock %}
+{% block nav_home %}../index.html{% endblock %}
+{% block nav_privacy %}../privacy.html{% endblock %}
+{% block foot_home %}../index.html{% endblock %}
+{% block foot_privacy %}../privacy.html{% endblock %}
+
+{% block extra_head %}
+<style>
+  .article-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+  }
+  .article-box h1 { margin: 12px 0 10px; font-size: 1.65rem; line-height: 1.4; }
+  .article-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+  .takeaways {
+    background: #f8f5fa;
+    border-left: 4px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+  }
+  .takeaways h3 { margin: 0 0 8px; font-size: 1rem; color: var(--primary); }
+  .takeaways ul { margin: 0; padding-left: 20px; }
+  .article-body p { font-size: 1.04rem; margin: 0 0 16px; }
+  .source-box {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .related { margin-top: 32px; }
+  .related h3 { font-size: 1.15rem; margin-bottom: 12px; }
+  .related-list { display: grid; gap: 10px; }
+  .related-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<article class="article-box">
+  <div>
+    <span class="badge">{{ article.category }}</span>
+    <span class="badge badge-team">{{ article.team_tag }}</span>
+  </div>
+  <h1>{{ article.title_zh }}</h1>
+  <div class="article-meta">
+    發布日期：{{ article.date_display }} ｜ 原始媒體：{{ article.source_name }}
+  </div>
+
+  {% if article.key_points %}
+  <div class="takeaways">
+    <h3>本則重點速覽</h3>
+    <ul>
+      {% for pt in article.key_points %}
+      <li>{{ pt }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="article-body">
+    {% for para in article.body_paragraphs %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+
+  <!-- 文章內頁廣告版位 -->
+  <div class="ad-slot">
+    {% if adsense_id %}
+    <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="{{ adsense_id }}" data-ad-slot="3456789012"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    {% else %}
+    文章內頁廣告版位（In-article Ad）
+    {% endif %}
+  </div>
+
+  <div class="source-box">
+    資料來源與延伸閱讀：<a href="{{ article.source_url }}" target="_blank" rel="noopener noreferrer">{{ article.source_name }} 原文報導</a>
+  </div>
+</article>
+
+{% if related_articles %}
+<section class="related">
+  <h3>更多英超焦點</h3>
+  <div class="related-list">
+    {% for rel in related_articles %}
+    <a class="related-item" href="{{ rel.slug }}.html">
+      <span>{{ rel.title_zh }}</span>
+      <span style="color:var(--muted); font-size:0.85rem;">{{ rel.date_display }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
