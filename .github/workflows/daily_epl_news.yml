@@ -43,5 +43,6 @@ jobs:
             echo "No new articles to publish."
           else
             git commit -m "chore: publish daily EPL news ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase origin main
             git push
           fi
